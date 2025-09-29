@@ -1,0 +1,78 @@
+class Queue
+{
+	int maxSize;
+	String QueueArray[];
+	int front=0;
+	int rear;
+	int count;
+	
+	Queue(int size)
+	{
+		maxSize=size;
+		QueueArray=new String[maxSize];
+		front=0;
+		rear=-1;
+		count=0;
+	}
+	
+	public void enQueue(String EventName)
+	{
+		if (rear==maxSize-1)
+		{
+			System.out.println("Event are full,no more events can be added");
+		}
+		else
+		{
+			rear=(rear+1)%maxSize;
+			QueueArray[rear]=EventName;
+			System.out.println(EventName+"is added");
+			count++;
+		}
+	}
+	
+	public void deQueue(String EventName)
+	{
+		if (rear==-1)
+		{
+			System.out.println("All events are completed no more events are executed further");
+		}
+		else
+		{
+			System.out.println(QueueArray[front]+"event is executed");
+		        front=(front+1)%maxSize;
+		        count--;
+		}
+	}
+	
+	public void display()
+	{
+		if(rear==-1)
+		{
+			System.out.println("All events are completed no more events are executed further");
+		}
+		else
+		{
+			System.out.println("Events are");
+			for(int i=0;i<count;i++)
+			{
+				int index=(front+1)%maxSize;
+				System.out.println(QueueArray[i]+"\t");
+			}
+		}
+	}
+}
+class Event
+{
+  public static void main(String s[])
+  {
+    Queue q1=new Queue(5);
+    q1.enQueue("event 1");
+    q1.enQueue("event 6");
+    q1.enQueue("event 4");
+    q1.enQueue("event 8");
+    q1.enQueue("event 2");
+    q1.display();
+    q1.deQueue("event 2");
+    q1.display();
+  }
+}
